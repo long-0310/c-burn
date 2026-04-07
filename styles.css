@@ -1,0 +1,1970 @@
+:root {
+  --brand-blue: #0c8cdd;
+  --brand-blue-dark: #0959b4;
+  --brand-orange: #ff5d3f;
+  --brand-green: #16be3d;
+  --brand-yellow: #ffe318;
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-fill: rgba(14, 137, 220, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+.site-shell {
+  background:
+    radial-gradient(circle at 50% 12%, rgba(77, 208, 255, 0.26), transparent 28%),
+    radial-gradient(circle at 17% 9%, rgba(255, 255, 255, 0.07), transparent 14%),
+    linear-gradient(90deg, #0958b3 0%, #0c8edd 50%, #0958b3 100%);
+}
+
+.hero-shell {
+  position: relative;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='2'%3E%3Ccircle cx='56' cy='60' r='46'/%3E%3Ccircle cx='176' cy='66' r='42'/%3E%3Ccircle cx='92' cy='204' r='56'/%3E%3Ccircle cx='266' cy='184' r='50'/%3E%3Cpath d='M56 60 56 14M56 60 88 28M56 60 102 60M56 60 88 92M56 60 56 106M56 60 24 92M56 60 10 60M56 60 24 28'/%3E%3Cpath d='M176 66 176 24M176 66 208 34M176 66 218 66M176 66 208 98M176 66 176 108M176 66 144 98M176 66 134 66M176 66 144 34'/%3E%3Cpath d='M266 184 266 134M266 184 302 148M266 184 316 184M266 184 302 220M266 184 266 234M266 184 230 220M266 184 216 184M266 184 230 148'/%3E%3Cpath d='M102 164c-6-12-18-20-33-20-10 0-19 4-26 10-6-13-19-22-35-22-22 0-40 18-40 40 0 5 1 10 3 14'/%3E%3Cpath d='M245 92c4-11 15-19 28-19 10 0 19 4 25 11 6-9 16-15 28-15'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center top, center;
+  background-size: cover, 320px 320px;
+}
+
+.hero-title {
+  text-shadow: 0 4px 0 rgba(13, 83, 152, 0.48);
+}
+
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #ffec93 0%, #ffec93 12%, #ff3224 12.1%, #ff3224 100%);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.52rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(227, 43, 35, 0.35);
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.video-poster {
+  background-image:
+    linear-gradient(90deg, rgba(52, 31, 11, 0.18), rgba(255, 255, 255, 0)),
+    url("https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center top;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.video-toggle {
+  cursor: pointer;
+}
+
+.video-overlay-panel {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: min(63%, 23rem);
+  min-height: 49%;
+  padding: 1.8rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 0.75rem;
+  background: rgba(18, 16, 15, 0.68);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.26);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.video-toggle:hover .video-overlay-panel {
+  transform: scale(1.015);
+}
+
+.video-toggle.is-unmuted .video-overlay-panel {
+  background: rgba(15, 160, 88, 0.5);
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.sound-icon {
+  width: 4rem;
+  color: white;
+}
+
+.video-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2.2rem;
+  z-index: 2;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.glass-quote {
+  border: 1px solid var(--glass-border);
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)),
+    var(--glass-fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.gift-wrap {
+  display: inline-flex;
+  width: 1rem;
+  color: var(--brand-orange);
+}
+
+.bonus-card {
+  position: relative;
+  min-height: 7rem;
+  padding: 1.1rem 0.8rem 0.8rem;
+  border: 1.8px dashed #353535;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.free-tag {
+  position: absolute;
+  left: 50%;
+  top: -0.7rem;
+  transform: translateX(-50%);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: #ff1d17;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.feature-blurb {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+}
+
+.feature-icon {
+  display: inline-flex;
+  width: 1rem;
+  color: var(--brand-orange);
+}
+
+.info-card {
+  padding: 1.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+    rgba(8, 91, 177, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.section-kicker {
+  display: inline-flex;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffe18f;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.faq-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 1.2rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem;
+  background: transparent;
+  border: 0;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-trigger:hover {
+  background: #f8fafc;
+}
+
+.faq-plus {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--brand-orange);
+  transition: transform 180ms ease;
+}
+
+.faq-trigger[aria-expanded="true"] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.25rem;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.claim-banner {
+  position: relative;
+  margin-top: 0;
+}
+
+.claim-banner__hero {
+  background: #ff5a42;
+}
+
+.claim-banner__title {
+  margin: 0;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.claim-banner__timer {
+  margin: 0.5rem 0 0;
+  color: var(--brand-yellow);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.claim-banner__status {
+  position: relative;
+  background: #bf472f;
+}
+
+.claim-banner__status::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 18px solid #9f3823;
+  transform: translateX(-50%);
+}
+
+.claim-banner__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.35rem 0 1.3rem;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.claim-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  line-height: 1;
+}
+
+.claim-status__separator {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.2rem;
+}
+
+.claim-status__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.claim-status__icon--dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: #1fc652;
+}
+
+.claim-status__icon--alert {
+  width: 1.45rem;
+  color: #ff1f0f;
+}
+
+.claim-status__icon--clock {
+  width: 1.5rem;
+  color: #ffe318;
+}
+
+.hourglass {
+  display: inline-block;
+}
+
+.claim-banner__offers {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+}
+
+.claim-offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.2rem;
+}
+
+.claim-offer-card {
+  overflow: hidden;
+  border: 2px solid #c9c9c9;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(15, 31, 61, 0.08);
+}
+
+.claim-offer-card--featured {
+  border-color: #ff5a42;
+  transform: translateY(-26px);
+  box-shadow: 0 18px 34px rgba(255, 90, 66, 0.16);
+}
+
+.claim-offer-card__head {
+  padding: 0.95rem 1rem;
+  background: #dbe3ea;
+  color: #000;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.claim-offer-card__head--featured {
+  background: #ff5a42;
+  color: #fff;
+}
+
+.claim-offer-card__body {
+  padding: 0.85rem 1.15rem 1.15rem;
+  text-align: center;
+}
+
+.claim-offer-card__body--featured {
+  background: linear-gradient(180deg, #fff8d8 0%, #fffde6 100%);
+}
+
+.claim-offer-card__title {
+  margin: 0.35rem 0 0;
+  color: #000;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.claim-offer-card__title--featured {
+  color: #134b87;
+}
+
+.claim-offer-card__supply {
+  margin: 0.25rem 0 0;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.claim-offer-card__image-wrap {
+  position: relative;
+  min-height: 13rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 0.8rem;
+}
+
+.claim-offer-card__image-wrap--featured {
+  min-height: 14.5rem;
+}
+
+.claim-offer-card__image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.claim-offer-card__image--basic {
+  max-height: 12.2rem;
+}
+
+.claim-offer-card__image--featured {
+  max-height: 13.8rem;
+}
+
+.claim-offer-card__image--bundle {
+  max-height: 12.6rem;
+}
+
+.claim-offer-card__seal {
+  position: absolute;
+  right: 0.15rem;
+  top: 0.8rem;
+  width: 5rem;
+  height: auto;
+}
+
+.claim-offer-card__price {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 0.65rem;
+  color: #000;
+}
+
+.claim-offer-card__price--featured {
+  margin-top: 0.2rem;
+}
+
+.claim-offer-card__currency {
+  margin-top: 0.7rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.claim-offer-card__amount {
+  font-size: clamp(4.3rem, 7vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.08em;
+  margin-right: 8px;
+}
+
+.claim-offer-card__per {
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.claim-offer-card__benefits {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.claim-offer-card__benefits--single {
+  margin-top: 0.8rem;
+}
+
+.claim-benefit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 1.7rem;
+  padding: 0.1rem 0.85rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.claim-benefit--red {
+  background: #d83f51;
+}
+
+.claim-benefit--blue {
+  background: #2f74b9;
+}
+
+.claim-benefit--gold {
+  background: #e5a808;
+}
+
+.claim-benefit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #2f74b9;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.claim-benefit--red .claim-benefit__icon {
+  color: #d83f51;
+}
+
+.claim-benefit--gold .claim-benefit__icon {
+  color: #cc9100;
+}
+
+.claim-offer-card__save {
+  margin: 0.65rem 0 0;
+  color: #ff1d17;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.claim-offer-card__button {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+  padding: 0.95rem 1rem;
+  border-radius: 0.35rem;
+  background: #07c53b;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #069531;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.claim-offer-card__button:hover {
+  transform: translateY(-1px);
+  background: #08b738;
+}
+
+.claim-offer-card__cards {
+  width: 9.6rem;
+  margin: 0.8rem auto 0;
+}
+
+.claim-offer-card__totals {
+  margin: 0.55rem 0 0;
+  color: #000;
+  font-size: 1rem;
+}
+
+.claim-offer-card__old-price {
+  color: #7f7f7f;
+  font-size: 1rem;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ef4032;
+}
+
+.claim-offer-card__new-price {
+  margin-left: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.claim-offer-card__shipping {
+  margin: 0.1rem 0 0;
+  color: #000;
+  font-size: 0.95rem;
+}
+
+.guarantee-section {
+  background: #eef5fc;
+}
+
+.guarantee-panel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guarantee-panel__seal {
+  position: relative;
+  z-index: 2;
+  width: 12rem;
+  margin-bottom: -4.4rem;
+}
+
+.guarantee-panel {
+  width: 910px;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: #1f5ea6;
+  box-shadow: 0 18px 34px rgba(18, 58, 116, 0.14);
+}
+
+.guarantee-panel__header {
+  padding: 5.5rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.guarantee-panel__kicker {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.guarantee-panel__headline {
+  padding: 0.2rem 1rem 0.35rem;
+  background: #1a458b;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(3.7rem, 7vw, 8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  
+}
+
+.guarantee-panel__copy {
+  padding: 1rem 2.1rem 1.55rem;
+  color: #fff;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.guarantee-panel__copy p {
+  margin: 0;
+}
+
+.guarantee-panel__copy p + p {
+  margin-top: 0.15rem;
+}
+
+.guarantee-certs {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+
+.guarantee-certs__image {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+}
+
+.bonus-showcase-section {
+  background: #0d5ca6;
+}
+
+.bonus-showcase {
+  background: linear-gradient(90deg, #155ba5 0%, #1991d8 50%, #155ba5 100%);
+}
+
+.bonus-showcase__heading-wrap {
+  text-align: center;
+}
+
+.bonus-showcase__heading {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+
+.bonus-showcase__heading span {
+  color: #ffe90a;
+}
+
+.bonus-showcase__heading u {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.bonus-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.8rem;
+}
+
+.bonus-showcase__item {
+  position: relative;
+  padding: 0 2rem 2.6rem;
+  color: #fff;
+  text-align: center;
+}
+
+.bonus-showcase__item--right::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8rem;
+  bottom: 2.8rem;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.bonus-showcase__book {
+  display: block;
+  width: auto;
+  margin: 0 auto;
+  height: auto;
+}
+
+.bonus-showcase__book--left {
+  max-width: 24rem;
+}
+
+.bonus-showcase__book--right {
+  max-width: 24rem;
+}
+
+.bonus-showcase__title {
+  margin: 0.85rem 0 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.bonus-showcase__free {
+  margin: 0.3rem 0 0;
+  color: #ffe90a;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.bonus-showcase__copy {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.bonus-showcase__shipping {
+  background: #ff6247;
+}
+
+.bonus-showcase__shipping-seal {
+  width: 7.2rem;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.bonus-showcase__shipping-copy {
+  color: #fff;
+}
+
+.bonus-showcase__shipping-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.bonus-showcase__shipping-title span {
+  color: #ffe90a;
+}
+
+.bonus-showcase__shipping-text {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bonus-showcase__shipping-text span {
+  display: block;
+  font-weight: 500;
+}
+
+.science-breakthrough-section {
+  background: #ffffff;
+}
+
+.science-card {
+  margin-top: 4rem;
+  overflow: visible;
+  border-radius: 0.5rem;
+  border: 1px solid #ececec;
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(15, 31, 61, 0.08);
+}
+
+.science-card__header {
+  position: relative;
+  padding: 30px 300px 30px  40px;
+  background: linear-gradient(90deg, #145ba4 0%, #1688d0 100%);
+  color: #fff;
+}
+
+.science-card__eyebrow {
+  margin: 0;
+  color: #ffe90a;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.science-card__title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.science-card__title u {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.science-card__subtitle {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.science-card__doctor {
+  position: absolute;
+  right: 0rem;
+  bottom: 0rem;
+  width: 16rem;
+  height: auto;
+  z-index: 3;
+}
+
+.science-card__body {
+  padding: 1.25rem 1.35rem 1.45rem;
+  color: #000;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.science-card__intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.science-card__intro-copy , .science-card__thermo-copy {
+  display: flex;
+  gap: 32px;
+  flex-direction: column;
+}
+
+
+
+.science-card__intro-copy p,
+.science-card__detail-copy p,
+.science-card__thermo-copy p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.science-card__intro-copy p + p,
+.science-card__detail-copy p + p,
+.science-card__thermo-copy p + p {
+  margin-top: 0.85rem;
+}
+
+.science-card__highlight {
+  display: inline;
+  padding: 0 0.12em;
+  background: #fff200;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.science-card__hero-media {
+  position: relative;
+}
+
+.science-card__hero-image {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  border: 3px solid #f4f4f4;
+  border-radius: 0.45rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.science-card__arrow {
+  position: absolute;
+  left: -2.4rem;
+  bottom: 0.7rem;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-left: 4px solid #ff3f2c;
+  border-bottom: 4px solid #ff3f2c;
+  border-bottom-left-radius: 2rem;
+  transform: rotate(28deg);
+}
+
+.science-card__arrow::after {
+  content: "";
+  position: absolute;
+  right: -0.22rem;
+  top: -0.18rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top: 4px solid #ff3f2c;
+  border-right: 4px solid #ff3f2c;
+  transform: rotate(35deg);
+}
+
+.science-card__quote {
+  max-width: 45rem;
+  margin: 1.15rem auto 1.25rem;
+  padding: 0.6rem 1rem;
+  border-top: 2px solid #ff6c59;
+  border-bottom: 2px solid #ff6c59;
+  color: #000;
+  text-align: center;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.science-card__detail-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.science-card__detail-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.science-card__detail-copy p {
+  flex: 1 1 auto;
+}
+
+.science-card__logos {
+  width: 18rem;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.science-card__thermo-grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, 27rem) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.science-card__thermo-image {
+  display: block;
+  width: 100%;
+  border: 3px solid #f4f4f4;
+  border-radius: 0.45rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.science-card__thermo-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.science-card__highlight-inline {
+  background: #fff200;
+  box-shadow: 0 0 0 1px #fff200;
+  font-weight: 800;
+}
+
+.science-card__quote--bottom {
+  margin-top: 1.3rem;
+  margin-bottom: 0;
+  max-width: 31rem;
+}
+
+.formula-section {
+  position: relative;
+  background: url('https://citrusburn.com/images/sec6.jpg');
+  isolation: isolate;
+}
+
+.formula-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 0 35%,
+      rgba(106, 207, 255, 0.08) 46%,
+      transparent 60% 100%
+    ),
+    radial-gradient(circle at 50% 90%, rgba(63, 197, 255, 0.12), transparent 20%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.formula-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.formula-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(10rem, 0rem);
+  gap: 1rem;
+  align-items: center;
+  min-height: 34rem;
+  padding: 3rem 2.4rem 2.6rem;
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.formula-hero::before {
+  display: none;
+}
+
+.formula-hero::after {
+  content: "";
+  position: absolute;
+  right: 4.8rem;
+  bottom: 1rem;
+  width: min(28rem, 44%);
+  height: 3.8rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(78, 205, 255, 0.26) 0 24%,
+    rgba(31, 114, 193, 0.18) 42%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 0 1px rgba(93, 209, 255, 0.18),
+    0 0 28px rgba(58, 188, 255, 0.18);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.formula-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.formula-hero__copy {
+ 
+  color: #fff;
+}
+
+.formula-hero__eyebrow {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.formula-hero__logo {
+  display: block;
+  width: min(100%, 46rem);
+  margin: 0.95rem 0 0;
+}
+
+.formula-hero__copy p:not(.formula-hero__eyebrow):not(.formula-hero__brand) {
+  max-width: 41rem;
+  margin: 1.35rem 0 0;
+  font-size: clamp(1.14rem, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+
+.formula-hero__copy strong {
+  font-weight: 800;
+}
+
+.formula-hero__visual {
+  position: relative;
+  min-height: 30rem;
+}
+
+.formula-hero__bottle-crop {
+  position: absolute;
+  right: -3.4rem;
+  top: -1.85rem;
+  width: clamp(22rem, 31vw, 30rem);
+  height: 33rem;
+  overflow: visible;
+}
+
+.formula-hero__bottle {
+  position: absolute;
+  left: -3rem;
+  top: -7rem;
+  width: clamp(36rem, 49vw, 46rem);
+  max-width: none;
+  /* transform: rotate(-14deg); */
+  filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.32));
+}
+
+.formula-hero__seal {
+  position: absolute;
+  right: clamp(2.8rem, 8vw, 6.4rem);
+  top: clamp(1rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(7rem, 10vw, 8.8rem);
+  aspect-ratio: 1;
+  padding: 0.65rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffdf67 0%,
+    #f7c231 52%,
+    #d88a00 75%,
+    #ffdf67 100%
+  );
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+  color: #111;
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  text-align: center;
+  transform: rotate(8deg);
+}
+
+.formula-hero__seal::before {
+  content: "";
+  position: absolute;
+  inset: 0.72rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #2d2000 0%, #0b0b0b 62%, #1a1a1a 100%);
+  box-shadow: inset 0 0 0 3px rgba(255, 226, 119, 0.95);
+  z-index: 0;
+}
+
+.formula-hero__seal::after {
+  content: "";
+  position: absolute;
+  inset: -0.18rem;
+  border-radius: 50%;
+  clip-path: polygon(50% 0%, 58% 8%, 68% 2%, 72% 12%, 84% 8%, 84% 20%, 96% 20%, 90% 30%, 100% 40%, 90% 48%, 100% 60%, 88% 66%, 92% 78%, 80% 80%, 78% 92%, 66% 88%, 58% 100%, 50% 92%, 42% 100%, 34% 88%, 22% 92%, 20% 80%, 8% 78%, 12% 66%, 0% 60%, 10% 48%, 0% 40%, 10% 30%, 4% 20%, 16% 20%, 16% 8%, 28% 12%, 32% 2%, 42% 8%);
+  background: linear-gradient(180deg, rgba(255, 245, 180, 0.74), rgba(234, 161, 16, 0.84));
+  z-index: -1;
+}
+
+.formula-hero__seal > span {
+  position: relative;
+  z-index: 1;
+}
+
+.formula-hero__seal-stars {
+  font-size: 0.8rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #ffe17c;
+}
+
+.formula-hero__seal-top {
+  margin-top: 0.32rem;
+  font-size: 0.88rem;
+  line-height: 1;
+  color: #ffd246;
+}
+
+.formula-hero__seal-main {
+  margin-top: 0.28rem;
+  font-size: 1.16rem;
+  line-height: 0.92;
+  color: #f4cf50;
+}
+
+.formula-grid-wrap {
+  background: #fff;
+  padding-top: 6rem;
+}
+
+.formula-grid__heading {
+  text-align: center;
+}
+
+.formula-grid__heading h3 {
+  margin: 0;
+  color: #000;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.formula-grid__heading span {
+  color: #145aa4;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1.35rem;
+  max-width: 66rem;
+  margin: 1.55rem auto 0;
+}
+
+.formula-item {
+  text-align: center;
+}
+
+.formula-item__media {
+  position: relative;
+  aspect-ratio: 1.52 / 1;
+  overflow: hidden;
+  border: 3px solid #f3f3f3;
+  border-radius: 0.4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.formula-item__media--orange {
+  background: #fff;
+}
+
+.formula-item__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.formula-item__media--vinegar {
+  background:
+    radial-gradient(circle at 30% 34%, rgba(255, 240, 213, 0.95), transparent 16%),
+    radial-gradient(circle at 70% 36%, rgba(255, 214, 158, 0.98), transparent 16%),
+    radial-gradient(circle at 81% 34%, #c6352a 0%, #c6352a 7%, transparent 7.2%),
+    linear-gradient(180deg, rgba(253, 247, 239, 0.98), rgba(248, 239, 227, 0.98)),
+    linear-gradient(90deg, transparent 0 32%, rgba(164, 102, 44, 0.4) 32% 37%, transparent 37% 62%, rgba(164, 102, 44, 0.4) 62% 67%, transparent 67% 100%);
+}
+
+.formula-item__media--vinegar::before,
+.formula-item__media--vinegar::after {
+  content: "";
+  position: absolute;
+  bottom: 0.65rem;
+  width: 2.4rem;
+  border-radius: 0.3rem 0.3rem 0.5rem 0.5rem;
+  background: linear-gradient(180deg, rgba(255, 229, 183, 0.95), rgba(218, 153, 52, 0.95));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.formula-item__media--vinegar::before {
+  left: 3.2rem;
+  height: 4.5rem;
+}
+
+.formula-item__media--vinegar::after {
+  left: 6.3rem;
+  width: 2rem;
+  height: 3.7rem;
+}
+
+.formula-item__media--pepper {
+  background:
+    radial-gradient(circle at 14% 22%, rgba(255, 104, 104, 0.68), transparent 8%),
+    radial-gradient(circle at 32% 34%, rgba(226, 34, 45, 0.96), transparent 13%),
+    radial-gradient(circle at 51% 25%, rgba(214, 23, 37, 0.96), transparent 12%),
+    radial-gradient(circle at 73% 44%, rgba(194, 18, 34, 0.96), transparent 13%),
+    radial-gradient(circle at 85% 18%, rgba(225, 42, 47, 0.96), transparent 11%),
+    linear-gradient(180deg, #6d0000, #a10614 36%, #c71724 100%);
+}
+
+.formula-item__media--ginger {
+  background:
+    radial-gradient(circle at 24% 30%, rgba(223, 198, 160, 0.98), transparent 14%),
+    radial-gradient(circle at 54% 38%, rgba(225, 208, 173, 0.98), transparent 15%),
+    radial-gradient(circle at 73% 28%, rgba(214, 192, 150, 0.98), transparent 13%),
+    linear-gradient(180deg, rgba(90, 75, 62, 0.2), rgba(90, 75, 62, 0.2)),
+    linear-gradient(180deg, #b9aca0 0%, #877568 100%);
+}
+
+.formula-item__media--tea {
+  background:
+    radial-gradient(circle at 58% 56%, rgba(71, 122, 40, 0.98), transparent 30%),
+    radial-gradient(circle at 53% 57%, rgba(88, 149, 49, 0.98), transparent 20%),
+    linear-gradient(180deg, rgba(182, 146, 84, 0.52), rgba(182, 146, 84, 0.52)),
+    linear-gradient(180deg, #2c261f 0%, #4b4033 100%);
+}
+
+.formula-item__media--ginseng {
+  background:
+    radial-gradient(circle at 80% 42%, rgba(217, 31, 37, 0.96), transparent 9%),
+    radial-gradient(circle at 85% 51%, rgba(194, 19, 27, 0.96), transparent 8%),
+    radial-gradient(circle at 89% 33%, rgba(211, 43, 47, 0.96), transparent 8%),
+    linear-gradient(135deg, #c98b49 0%, #e7bc7f 36%, #a36431 72%, #76451f 100%);
+}
+
+.formula-item__title {
+  margin: 0.75rem 0 0;
+  color: #0f4d97;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.formula-item__copy {
+  max-width: 14rem;
+  margin: 0.55rem auto 0;
+  color: #000;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.formula-benefits-section {
+  background: linear-gradient(180deg, #eef6fd 0%, #edf5fc 100%);
+}
+
+.formula-benefits {
+  max-width: 71rem;
+  margin: 0 auto;
+}
+
+.formula-benefits__heading {
+  margin: 0;
+  color: #000;
+  text-align: center;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.formula-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2.8rem;
+}
+
+.formula-benefits__item {
+  display: flex;
+  min-height: 11.2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.35rem 1.2rem 1rem;
+  text-align: center;
+}
+
+.formula-benefits__item:nth-child(-n + 3) {
+  border-bottom: 1px solid rgba(20, 90, 164, 0.16);
+}
+
+.formula-benefits__item:not(:nth-child(3n)) {
+  border-right: 1px solid rgba(20, 90, 164, 0.16);
+}
+
+.formula-benefits__icon {
+  display: block;
+  width: 5.2rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.formula-benefits__item p {
+  margin: 0;
+  color: #000;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+
+.testimonials-section {
+  background: #fff;
+}
+
+.testimonials-shell {
+  /* max-width: 51rem; */
+  margin: 0 auto;
+}
+
+.testimonials-heading {
+  margin: 0;
+  color: #000;
+  text-align: center;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.testimonials-heading span {
+  color: #114d85;
+}
+
+.testimonials-collage {
+  display: block;
+  width: min(100%, 52.6rem);
+  margin: 1.1rem auto 0;
+}
+
+.testimonial-card {
+  display: flex;
+  gap: 1.15rem;
+  align-items: start;
+  margin-top: 0.85rem;
+  padding: 1.15rem 1.15rem 1.05rem;
+  border: 1px solid #87beef;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.testimonial-card__copy {
+  min-width: 0;
+}
+
+.testimonial-card__title {
+  margin: 0;
+  color: #114d85;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.testimonial-card__stars {
+  display: block;
+  width: 12rem;
+  margin-top: 0.5rem;
+}
+
+.testimonial-card__quote {
+  margin: 0.45rem 0 0;
+  color: #000;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.testimonial-card__meta {
+  margin: 0.95rem 0 0;
+  color: #6f7680;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.testimonial-card__meta span {
+  color: #000;
+  font-size: 1.14rem;
+  font-weight: 800;
+}
+
+.testimonial-card__media {
+  position: relative;
+  justify-self: end;
+  width: 40rem;
+  padding-top: 0.25rem;
+}
+
+.testimonial-card__quote-mark {
+  position: absolute;
+  left: 0.1rem;
+  top: -0.45rem;
+  color: #ff5c3b;
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.testimonial-card__image {
+  display: block;
+  /* width: 100%; */
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 1023px) {
+  .video-overlay-panel {
+    min-width: 66%;
+  }
+
+  .claim-offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .claim-offer-card--featured {
+    grid-column: 1 / -1;
+    max-width: 24rem;
+    margin: 0 auto;
+    transform: translateY(0);
+  }
+
+  .guarantee-panel__seal {
+    width: 8.4rem;
+  }
+
+  .bonus-showcase__grid {
+    gap: 1rem;
+  }
+
+  .bonus-showcase__item {
+    padding-inline: 1rem;
+  }
+
+  .bonus-showcase__shipping-seal {
+    width: 6rem;
+  }
+
+  .formula-benefits__grid {
+    margin-top: 2.2rem;
+  }
+
+  .formula-benefits__item {
+    min-height: 10rem;
+    padding-inline: 0.8rem;
+  }
+
+  .formula-benefits__item p {
+    font-size: 1.35rem;
+  }
+
+  .testimonials-shell {
+    max-width: 46rem;
+  }
+
+  .testimonial-card {
+    grid-template-columns: minmax(0, 1fr) 9rem;
+  }
+
+  .testimonial-card__media {
+    width: 9rem;
+  }
+
+  .testimonial-card__title {
+    font-size: 1.2rem;
+  }
+
+  .testimonial-card__quote {
+    font-size: 1.02rem;
+  }
+
+  .testimonial-card__meta {
+    font-size: 0.88rem;
+  }
+
+  .testimonial-card__meta span {
+    font-size: 1.04rem;
+  }
+
+  .science-card__header {
+    padding-right: 14rem;
+  }
+
+  .science-card__doctor {
+    right: 0.75rem;
+    top: -1.05rem;
+    width: 11.5rem;
+  }
+
+  .science-card__intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .science-card__hero-image {
+    max-width: 22rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .science-card__arrow {
+    left: calc(50% - 12rem);
+  }
+
+  .formula-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 2rem 1.25rem 1.8rem;
+  }
+
+  .formula-hero::after {
+    right: 50%;
+    bottom: 0.8rem;
+    width: min(24rem, 84%);
+    transform: translateX(50%);
+  }
+
+  .formula-hero__copy {
+    padding-left: 0;
+    padding-top: 0.4rem;
+  }
+
+  .formula-hero__copy p:not(.formula-hero__eyebrow):not(.formula-hero__brand) {
+    max-width: none;
+    font-size: 1.12rem;
+  }
+
+  .formula-hero__visual {
+    min-height: 24rem;
+  }
+
+  .formula-hero__bottle-crop {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 18rem;
+    height: 22rem;
+    margin: 0 auto;
+  }
+
+  .formula-hero__bottle {
+    left: -6.2rem;
+    top: -0.8rem;
+    width: 30rem;
+  }
+
+  .formula-hero__seal {
+    right: calc(50% - 6.9rem);
+    top: 0.9rem;
+    width: 6.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .video-overlay-panel {
+    min-width: 72%;
+    min-height: 42%;
+    padding: 1.35rem 1rem;
+  }
+
+  .sound-icon {
+    width: 3.15rem;
+  }
+
+  .video-caption {
+    bottom: 1rem;
+    font-size: 0.72rem;
+  }
+
+  .claim-banner__status-row {
+    gap: 0.8rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .claim-status__separator {
+    display: none;
+  }
+
+  .claim-status {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .claim-banner__title {
+    font-size: 2.15rem;
+  }
+
+  .claim-banner__offers {
+    padding-top: 0.3rem;
+  }
+
+  .claim-offers {
+    grid-template-columns: 1fr;
+  }
+
+  .claim-offer-card {
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+
+  .claim-offer-card--featured {
+    order: -1;
+  }
+
+  .claim-offer-card__body {
+    padding-inline: 1rem;
+  }
+
+  .claim-offer-card__button {
+    font-size: 1rem;
+  }
+
+  .guarantee-panel__seal {
+    width: 7.2rem;
+    margin-bottom: -1.9rem;
+  }
+
+  .guarantee-panel__header {
+    padding: 4.6rem 1rem 0.9rem;
+  }
+
+  .guarantee-panel__headline {
+    padding-inline: 0.75rem;
+    font-size: 3rem;
+  }
+
+  .guarantee-panel__copy {
+    padding: 1rem 1rem 1.2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .guarantee-certs {
+    margin-top: 1.8rem;
+  }
+
+  .bonus-showcase__grid {
+    grid-template-columns: 1fr;
+    margin-top: 1.2rem;
+  }
+
+  .bonus-showcase__item {
+    padding: 0 0.25rem 2rem;
+  }
+
+  .bonus-showcase__item--right::before {
+    display: none;
+  }
+
+  .bonus-showcase__book--left,
+  .bonus-showcase__book--right {
+    max-width: 16.5rem;
+  }
+
+  .bonus-showcase__copy {
+    max-width: 26rem;
+    font-size: 20px;
+  }
+
+  .bonus-showcase__shipping .mx-auto {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.9rem;
+  }
+
+  .bonus-showcase__shipping-seal {
+    width: 5.4rem;
+  }
+
+  .bonus-showcase__shipping-title {
+    font-size: 1.55rem;
+  }
+
+  .bonus-showcase__shipping-text {
+    font-size: 0.98rem;
+  }
+
+  .formula-benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formula-benefits__item {
+    min-height: 9.6rem;
+  }
+
+  .formula-benefits__item:nth-child(-n + 3) {
+    border-bottom: 0;
+  }
+
+  .formula-benefits__item:not(:nth-child(3n)) {
+    border-right: 0;
+  }
+
+  .formula-benefits__item:nth-child(-n + 4) {
+    border-bottom: 1px solid rgba(20, 90, 164, 0.16);
+  }
+
+  .formula-benefits__item:nth-child(odd) {
+    border-right: 1px solid rgba(20, 90, 164, 0.16);
+  }
+
+  .formula-benefits__icon {
+    width: 4.5rem;
+    height: 4.35rem;
+  }
+
+  .formula-benefits__item p {
+    font-size: 1.18rem;
+  }
+
+  .testimonials-heading {
+    font-size: 1.95rem;
+  }
+
+  .testimonials-collage {
+    margin-top: 0.9rem;
+  }
+
+  .testimonial-card {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 0.95rem;
+  }
+
+  .testimonial-card__media {
+    justify-self: start;
+    width: 8.3rem;
+  }
+
+  .testimonial-card__quote-mark {
+    left: 0.12rem;
+    top: -0.35rem;
+    font-size: 3.8rem;
+  }
+
+  .testimonial-card__title {
+    font-size: 1.14rem;
+  }
+
+  .testimonial-card__quote {
+    font-size: 1rem;
+  }
+
+  .testimonial-card__meta {
+    font-size: 0.84rem;
+  }
+
+  .testimonial-card__meta span {
+    font-size: 0.98rem;
+  }
+
+  .science-card__header {
+    padding: 1rem 1rem 0.95rem;
+  }
+
+  .science-card__doctor {
+    position: static;
+    display: block;
+    width: 9rem;
+    margin: 0.9rem auto 0;
+  }
+
+  .science-card__body {
+    padding: 1rem;
+    font-size: 0.98rem;
+  }
+
+  .science-card__hero-image {
+    max-width: 100%;
+  }
+
+  .science-card__arrow {
+    left: 0.5rem;
+    bottom: -0.4rem;
+    transform: rotate(22deg) scale(0.8);
+  }
+
+  .science-card__detail-copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .science-card__logos {
+    width: 7rem;
+  }
+
+  .science-card__thermo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .science-card__thermo-image {
+    max-width: 14rem;
+  }
+
+  .science-card__quote {
+    font-size: 0.95rem;
+  }
+
+  .formula-hero {
+    padding: 1.2rem 1rem 1.3rem;
+  }
+
+  .formula-hero__logo {
+    margin-top: 0.75rem;
+  }
+
+  .formula-hero__copy p:not(.formula-hero__eyebrow):not(.formula-hero__brand) {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .formula-hero__visual {
+    min-height: 18rem;
+  }
+
+  .formula-hero__bottle-crop {
+    width: 14.5rem;
+    height: 16rem;
+  }
+
+  .formula-hero__bottle {
+    left: -4.8rem;
+    width: 24rem;
+  }
+
+  .formula-hero__seal {
+    right: calc(50% - 4.85rem);
+    top: 0.55rem;
+    width: 4.9rem;
+    padding: 0.42rem;
+  }
+
+  .formula-hero__seal::before {
+    inset: 0.52rem;
+  }
+
+  .formula-hero__seal-stars {
+    font-size: 0.56rem;
+  }
+
+  .formula-hero__seal-top {
+    margin-top: 0.22rem;
+    font-size: 0.62rem;
+  }
+
+  .formula-hero__seal-main {
+    margin-top: 0.18rem;
+    font-size: 0.82rem;
+  }
+
+  .formula-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 1rem;
+  }
+
+  .formula-item__title {
+    font-size: 0.95rem;
+  }
+
+  .formula-item__copy {
+    font-size: 0.86rem;
+  }
+}

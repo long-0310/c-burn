@@ -1,0 +1,7 @@
+{
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "css.validate": true,
+  "tailwindCSS.emmetCompletions": true
+}

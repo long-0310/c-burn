@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CitrusBurn Landing Page</title>
+    <meta
+      name="description"
+      content="CitrusBurn inspired landing page built with HTML, Tailwind CSS, custom CSS, and JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ["Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                blue: "#0c8cdd",
+                dark: "#0959b4",
+                orange: "#ff5d3f",
+                green: "#16be3d",
+                yellow: "#ffe318",
+              },
+            },
+            boxShadow: {
+              glow: "0 16px 44px rgba(6, 44, 112, 0.28)",
+            },
+            letterSpacing: {
+              hero: "-0.04em",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="min-h-screen  font-body text-slate-900">
+    <div class="site-shell min-h-screen">
+      <header class="border-b border-black/5 bg-white">
+        <div
+          class="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-2.5 md:px-6"
+        >
+          <a href="#top" class="shrink-0">
+            <img
+              src="https://www.citrusburn.com/images/logo.png"
+              alt="CitrusBurn"
+              class="h-7 w-auto md:h-8"
+            />
+          </a>
+
+          <nav
+            class="hidden items-center gap-7 text-[15px] font-bold text-slate-900 lg:flex"
+          >
+            <a
+              href="#bonuses"
+              class="inline-flex items-center gap-2 transition hover:text-brand-orange"
+            >
+              <img
+                src="https://citrusburn.com/images/new-icon.png?"
+                alt=""
+                class="new-icon"
+                width="27px"
+                height="27px"
+              />
+            </a>
+            <a href="#about" class="transition hover:text-brand-orange"
+              >About</a
+            >
+            <a href="#ingredients" class="transition hover:text-brand-orange"
+              >Ingredients</a
+            >
+            <a href="#faq" class="transition hover:text-brand-orange">FAQ</a>
+            <a
+              href="#order"
+              class="inline-flex items-center gap-2 rounded-md bg-brand-green px-5 py-3 font-heading text-sm font-black uppercase tracking-wide text-white shadow-[0_10px_18px_rgba(10,139,47,0.24)] transition hover:translate-y-[-1px] hover:bg-[#11ae35]"
+            >
+              <span>Order Now</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </nav>
+
+          <a
+            href="#order"
+            class="inline-flex items-center gap-2 rounded-md bg-brand-green px-4 py-2 text-sm font-black uppercase tracking-wide text-white lg:hidden"
+          >
+            <span>Order</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </header>
+ 
+      <main id="top" class="">
+        <!-- Hero -->
+        <section class="relative overflow-hidden hero-shell">
+          <div
+            class="absolute inset-x-0 top-[-240px] mx-auto h-[460px] w-[460px] rounded-full bg-white/10 blur-3xl"
+          ></div>
+          <div class="mx-auto max-w-[1220px] px-4 pb-14 pt-9 md:px-6 lg:pb-20">
+            <div id="about" class="mx-auto text-center">
+              <p
+                class="hero-title font-heading text-[2.7rem] font-black leading-[0.95] tracking-hero text-white md:text-[4.1rem]"
+              >
+                The Citrus Secret
+              </p>
+              <h1
+                class="hero-title mt-1 font-heading text-[2.9rem] font-black leading-[0.95] tracking-hero text-brand-yellow md:text-[4.5rem]"
+              >
+                Everyone's Talking About!
+              </h1>
+              <p class="mt-3 text-lg font-semibold text-white md:text-[1.1rem]">
+                Burn More. Crave Less. Feel Great All Day with
+                <span class="font-black">CitrusBurn&trade;.</span>
+              </p>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+              <div class="space-y-4 xl:pr-2 w-[700px]">
+                <div
+                  class="video-frame relative overflow-hidden border border-white/70 bg-white shadow-glow"
+                >
+                  <div class="video-poster absolute inset-0"></div>
+                  <div class="absolute inset-0 bg-black/10"></div>
+                  <button
+                    id="videoToggle"
+                    type="button"
+                    class="video-toggle absolute inset-0 flex items-center justify-center"
+                    aria-label="Toggle video audio overlay"
+                  >
+                    <span class="video-overlay-panel">
+                      <span
+                        id="soundIcon"
+                        class="sound-icon"
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 32 32"
+                          fill="currentColor"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M13.2 10.1 8.7 14H5.8A1.8 1.8 0 0 0 4 15.8v.4C4 17.2 4.8 18 5.8 18h2.9l4.5 3.9c1 .8 2.5.1 2.5-1.2v-9.4c0-1.3-1.5-2-2.5-1.2Z"
+                          />
+                          <path
+                            d="M20.2 12.1a1.2 1.2 0 0 1 1.7 0 5.8 5.8 0 0 1 0 8.2 1.2 1.2 0 1 1-1.7-1.7 3.4 3.4 0 0 0 0-4.8 1.2 1.2 0 0 1 0-1.7Z"
+                          />
+                          <path
+                            d="M23.6 9a1.2 1.2 0 0 1 1.7 0 10.1 10.1 0 0 1 0 14.2 1.2 1.2 0 1 1-1.7-1.7 7.7 7.7 0 0 0 0-10.8A1.2 1.2 0 0 1 23.6 9Z"
+                          />
+                        </svg>
+                      </span>
+                      <span
+                        id="videoLabel"
+                        class="mt-4 block text-[1.8rem] font-black tracking-tight text-white md:text-[2.05rem]"
+                      >
+                        Click to Unmute
+                      </span>
+                    </span>
+                  </button>
+                  <p class="video-caption font-heading text-white/75">
+                    if you don't see or feel the results you want
+                  </p>
+                </div>
+
+                <article class="glass-quote px-5 py-4 md:px-6">
+                  <div class="flex items-start gap-4">
+                    <img
+                      src="https://www.citrusburn.com/images/t1.png"
+                      alt="Joanne P"
+                      class="h-16 w-16 shrink-0 rounded-full border border-white/70 object-cover shadow-[0_8px_20px_rgba(10,33,88,0.28)]"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <img
+                          src="https://citrusburn.com/images/lftqt.png?"
+                          alt=""
+                          class="lftqt"
+                          width="31px"
+                          height="27px"
+                        />
+                        <img
+                          src="https://www.citrusburn.com/images/stars.png"
+                          alt="5 stars"
+                          class="h-[18px] w-auto"
+                        />
+                      </div>
+                      <p
+                        class="max-w-[92%] text-[1.05rem] font-bold italic leading-7 text-white mt-3"
+                      >
+                        "I can actually see the results! Finally something that
+                        actually works!"
+                      </p>
+                      <p class="mt-2 text-[1.05rem] font-black text-white">
+                        - Joanne P
+                        <span class="font-semibold text-[#d5f1ff]"
+                          >| Verified Buyer</span
+                        >
+                      </p>
+                    </div>
+                    <img
+                      src="https://citrusburn.com/images/rgtqt.png?"
+                      alt=""
+                      class="mt-auto"
+                      width="31px"
+                      height="27px"
+                    />
+                  </div>
+                </article>
+
+                <article class="glass-quote px-5 py-4 md:px-6">
+                  <div class="flex items-start gap-4">
+                    <img
+                      alt="Sam L"
+                      src="https://citrusburn.com/images/t2.png?"
+                      class="h-16 w-16 shrink-0 rounded-full border border-white/70 object-cover shadow-[0_8px_20px_rgba(10,33,88,0.28)]"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <img
+                          src="https://citrusburn.com/images/lftqt.png?"
+                          alt=""
+                           class="mt-auto"
+                          width="31px"
+                          height="27px"
+                        />
+                        <img
+                          src="https://www.citrusburn.com/images/stars.png"
+                          alt="5 stars"
+                          class="h-[18px] w-auto"
+                        />
+                      </div>
+                      <p
+                        class="max-w-[92%] text-[1.05rem] font-bold italic leading-7 text-white mt-3"
+                      >
+                        "More energy, better sleep, and I didn't change my
+                        diet."
+                      </p>
+                      <p class="mt-2 text-[1.05rem] font-black text-white">
+                        - Sam L
+                        <span class="font-semibold text-[#d5f1ff]"
+                          >| Verified Buyer</span
+                        >
+                      </p>
+                    </div>
+                    <img
+                      src="https://citrusburn.com/images/rgtqt.png?"
+                      alt=""
+                      class="mt-auto"
+                      width="31px"
+                      height="27px"
+                    />
+                  </div>
+                </article>
+              </div>
+
+              <aside
+                id="order"
+                class="mx-auto w-[430px] overflow-hidden rounded-[4px] bg-white shadow-[0_20px_36px_rgba(6,34,89,0.28)]"
+              >
+                <div class="bg-brand-orange px-7 py-5 text-center">
+                  <h2
+                    class="font-heading text-[2rem] font-black leading-[1.05] text-white"
+                  >
+                    Claim Your Discounted CitrusBurn&trade; Today!
+                  </h2>
+                </div>
+
+                <div class="px-4 pb-5 pt-4">
+                  <img
+                    src="https://www.citrusburn.com/images/bnrbxrgtprd.png"
+                    alt="CitrusBurn bottles"
+                    class="mx-auto w-[94%] object-contain"
+                  />
+
+                  <div class="mt-3 h-px bg-slate-200"></div>
+
+                  <div id="bonuses" class="pt-4 text-center">
+                    <div
+                      class="flex items-center justify-center gap-2 text-slate-900"
+                    >
+                      <span class="gift-wrap" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M3 9h18v12H3z" />
+                          <path d="M12 9v12" />
+                          <path d="M3 13h18" />
+                          <path
+                            d="M7.5 9a2.5 2.5 0 1 1 0-5c2.5 0 4.5 5 4.5 5S10 9 7.5 9Z"
+                          />
+                          <path
+                            d="M16.5 9a2.5 2.5 0 1 0 0-5c-2.5 0-4.5 5-4.5 5s2 0 4.5 0Z"
+                          />
+                        </svg>
+                      </span>
+                      <p
+                        class="font-heading text-[1.05rem] font-black uppercase tracking-tight"
+                      >
+                        2 Free Digital Bonuses
+                      </p>
+                      <span class="gift-wrap" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M3 9h18v12H3z" />
+                          <path d="M12 9v12" />
+                          <path d="M3 13h18" />
+                          <path
+                            d="M7.5 9a2.5 2.5 0 1 1 0-5c2.5 0 4.5 5 4.5 5S10 9 7.5 9Z"
+                          />
+                          <path
+                            d="M16.5 9a2.5 2.5 0 1 0 0-5c-2.5 0-4.5 5-4.5 5s2 0 4.5 0Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-2 gap-3">
+                      <article class="bonus-card">
+                        <span class="free-tag">FREE</span>
+                        <div class="flex items-start gap-3">
+                          <img
+                            src="https://www.citrusburn.com/images/bonus1.png"
+                            alt="Spanish Rapid Detox Protocol"
+                            class="w-[70px] shrink-0 rounded object-cover"
+                          />
+                          <p
+                            class="text-left text-[16px] leading-5 text-slate-900"
+                          >
+                            <span class="text-brand-orange">BONUS #1</span
+                            ><br />
+                            Spanish Rapid Detox Protocol
+                          </p>
+                        </div>
+                      </article>
+
+                      <article class="bonus-card">
+                        <span class="free-tag">FREE</span>
+                        <div class="flex items-start gap-3">
+                          <img
+                            src="https://www.citrusburn.com/images/bonus2.png"
+                            alt="Mind Over Metabolism Mastery"
+                            class="w-[70px] shrink-0 rounded object-cover"
+                          />
+                          <p
+                            class="text-left text-[16px] leading-5 text-slate-900"
+                          >
+                            <span class="text-brand-orange">BONUS #2</span
+                            ><br />
+                            Mind Over Metabolism Mastery
+                          </p>
+                        </div>
+                      </article>
+                    </div>
+
+                    <a
+                      href="#order"
+                      class="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md bg-brand-green px-5 py-4 font-heading text-[1.5rem] font-black text-white shadow-[0_10px_16px_rgba(11,146,46,0.24)] transition hover:translate-y-[-1px] hover:bg-[#10b135]"
+                    >
+                      <span>Order Now &amp; Save 75% Off</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <div
+                      class="mt-4 grid grid-cols-3 gap-2 text-center text-[0.87rem] text-slate-700"
+                    >
+                      <div>
+                        <span class="feature-icon" aria-hidden="true">
+                          <img
+                            src="https://citrusburn.com/images/bullet1.png?"
+                            alt=""
+                            width="15px"
+                            height="15px"
+                          />
+                        </span>
+                        <span>Bulk Discount</span>
+                      </div>
+                      <div>
+                        <span class="feature-icon" aria-hidden="true">
+                          <img
+                            src="https://citrusburn.com/images/bullet1.png?"
+                            alt=""
+                            width="15px"
+                            height="15px"
+                          />
+                        </span>
+                        <span>Free USA Shipping</span>
+                      </div>
+                      <div>
+                        <span class="feature-icon" aria-hidden="true">
+                          <img
+                            src="https://citrusburn.com/images/bullet1.png?"
+                            alt=""
+                            width="15px"
+                            height="15px"
+                          />
+                        </span>
+                        <span>180-Days Guarantee</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="claim-banner">
+          <div class="claim-banner__hero">
+            <div
+              class="mx-auto max-w-[1180px] px-4 py-10 text-center md:px-6 md:py-12"
+            >
+              <h2 class="claim-banner__title">
+                Claim Your Discounted CitrusBurn&trade;<br />
+                Below While Stock Lasts
+              </h2>
+              <p class="claim-banner__timer" data-countdown>05:48</p>
+            </div>
+          </div>
+
+          <div class="claim-banner__status">
+            <div class="mx-auto max-w-[1180px] px-4 md:px-6">
+              <div class="claim-banner__status-row">
+                <div class="claim-status">
+                  <span
+                    class="claim-status__icon claim-status__icon--dot"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="font-extrabold">Sale Status:</span>
+                  <span>Live</span>
+                </div>
+
+                <span class="claim-status__separator" aria-hidden="true"
+                >|</span
+                >
+
+                <div class="claim-status">
+                  <img
+                    src="https://citrusburn.com/images/hour-glass.png?"
+                    alt=""
+                    class="hourglass animate-spin"
+                    height="25"
+                    width="17"
+                  />
+                  <span class="font-extrabold">Stock Level:</span>
+                  <span>LOW</span>
+                </div>
+
+                <span class="claim-status__separator" aria-hidden="true"
+                  >|</span
+                >
+
+                <div class="claim-status">
+                  <span
+                    class="claim-status__icon claim-status__icon--clock"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9.25"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                      />
+                      <path
+                        d="M12 7.4v5.2l3.1 2.1"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>Spot Reserved For:</span>
+                  <span class="font-extrabold"
+                    ><span data-countdown>05:48</span> Minutes</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clam offers -->
+          <div class="claim-banner__offers">
+            <div class="mx-auto max-w-[1180px] px-4 py-16 md:px-6">
+              <div class="claim-offers">
+                <article class="claim-offer-card">
+                  <div class="claim-offer-card__head">BASIC</div>
+                  <div class="claim-offer-card__body">
+                    <h3 class="claim-offer-card__title">2 BOTTLES</h3>
+                    <p class="claim-offer-card__supply">60 DAY SUPPLY</p>
+
+                    <div class="claim-offer-card__image-wrap">
+                      <img
+                        src="https://citrusburn.com/images/pkg3.png"
+                        alt="2 bottle CitrusBurn package"
+                        class="claim-offer-card__image claim-offer-card__image--basic"
+                      />
+                    </div>
+
+                    <div class="claim-offer-card__price">
+                      <span class="claim-offer-card__currency">$</span>
+                      <span class="claim-offer-card__amount">79</span>
+                      <span class="claim-offer-card__per">Per<br />Bottle</span>
+                    </div>
+
+                    <p class="claim-offer-card__save">You Save : $240!</p>
+
+                    <a href="#order" class="claim-offer-card__button">
+                      <span>BUY NOW</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <img
+                      src="https://citrusburn.com/images/cards.png"
+                      alt="Accepted payment cards"
+                      class="claim-offer-card__cards"
+                    />
+
+                    <p class="claim-offer-card__totals">
+                      <span class="claim-offer-card__old-price">$398</span>
+                      <span class="claim-offer-card__new-price">$158</span>
+                    </p>
+                    <p class="claim-offer-card__shipping">+ Shipping</p>
+                  </div>
+                </article>
+
+                <article class="claim-offer-card claim-offer-card--featured">
+                  <div class="claim-offer-card__head claim-offer-card__head--featured">
+                    MOST POPULAR
+                  </div>
+                  <div class="claim-offer-card__body claim-offer-card__body--featured">
+                    <h3 class="claim-offer-card__title claim-offer-card__title--featured">
+                      6 BOTTLES
+                    </h3>
+                    <p class="claim-offer-card__supply">180 DAY SUPPLY</p>
+
+                    <div class="claim-offer-card__image-wrap claim-offer-card__image-wrap--featured">
+                      <img
+                        src="https://citrusburn.com/images/pkg1.png"
+                        alt="6 bottle CitrusBurn package"
+                        class="claim-offer-card__image claim-offer-card__image--featured"
+                      />
+                      <img
+                        src="https://citrusburn.com/images/bestseller-seal.png"
+                        alt="Top number one best seller"
+                        class="claim-offer-card__seal"
+                      />
+                    </div>
+
+                    <div class="claim-offer-card__price claim-offer-card__price--featured">
+                      <span class="claim-offer-card__currency">$</span>
+                      <span class="claim-offer-card__amount">49</span>
+                      <span class="claim-offer-card__per">Per<br />Bottle</span>
+                    </div>
+
+                    <div class="claim-offer-card__benefits">
+                      <p class="claim-benefit claim-benefit--red">
+                        <span class="claim-benefit__icon">&#10003;</span>
+                        <span>BIGGEST DISCOUNT</span>
+                      </p>
+                      <p class="claim-benefit claim-benefit--blue">
+                        <span class="claim-benefit__icon">&#10003;</span>
+                        <span>2 FREE BONUSES</span>
+                      </p>
+                      <p class="claim-benefit claim-benefit--gold">
+                        <span class="claim-benefit__icon">&#10003;</span>
+                        <span>FREE USA SHIPPING</span>
+                      </p>
+                    </div>
+
+                    <p class="claim-offer-card__save">You Save : $900!</p>
+
+                    <a href="#order" class="claim-offer-card__button">
+                      <span>BUY NOW</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <img
+                      src="https://citrusburn.com/images/cards.png"
+                      alt="Accepted payment cards"
+                      class="claim-offer-card__cards"
+                    />
+
+                    <p class="claim-offer-card__totals">
+                      <span class="claim-offer-card__old-price">$1194</span>
+                      <span class="claim-offer-card__new-price">$294</span>
+                    </p>
+                  </div>
+                </article>
+
+                <article class="claim-offer-card">
+                  <div class="claim-offer-card__head">BUNDLE</div>
+                  <div class="claim-offer-card__body">
+                    <h3 class="claim-offer-card__title">3 BOTTLES</h3>
+                    <p class="claim-offer-card__supply">90 DAY SUPPLY</p>
+
+                    <div class="claim-offer-card__image-wrap">
+                      <img
+                        src="https://citrusburn.com/images/pkg2.png"
+                        alt="3 bottle CitrusBurn package"
+                        class="claim-offer-card__image claim-offer-card__image--bundle"
+                      />
+                    </div>
+
+                    <div class="claim-offer-card__price">
+                      <span class="claim-offer-card__currency">$</span>
+                      <span class="claim-offer-card__amount">69</span>
+                      <span class="claim-offer-card__per">Per<br />Bottle</span>
+                    </div>
+
+                    <div class="claim-offer-card__benefits claim-offer-card__benefits--single">
+                      <p class="claim-benefit claim-benefit--blue">
+                        <span class="claim-benefit__icon">&#10003;</span>
+                        <span>2 FREE BONUSES</span>
+                      </p>
+                    </div>
+
+                    <p class="claim-offer-card__save">You Save : $390!</p>
+
+                    <a href="#order" class="claim-offer-card__button">
+                      <span>BUY NOW</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <img
+                      src="https://citrusburn.com/images/cards.png"
+                      alt="Accepted payment cards"
+                      class="claim-offer-card__cards"
+                    />
+
+                    <p class="claim-offer-card__totals">
+                      <span class="claim-offer-card__old-price">$597</span>
+                      <span class="claim-offer-card__new-price">$207</span>
+                    </p>
+                    <p class="claim-offer-card__shipping">+ Shipping</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="guarantee-section">
+          <div class="mx-auto max-w-[1180px] px-4 py-4 md:px-6 md:py-8">
+            <div class="guarantee-panel-wrap">
+              <img
+                src="https://www.citrusburn.com/images/mbseal.png"
+                alt="180 day money back guarantee"
+                class="guarantee-panel__seal"
+              />
+
+              <div class="guarantee-panel">
+                <div class="guarantee-panel__header">
+                  <p class="guarantee-panel__kicker">
+                    180-DAY &amp; 100% SATISFACTION
+                  </p>
+                </div>
+                <div class="guarantee-panel__headline">GUARANTEE</div>
+                <div class="guarantee-panel__copy">
+                  <p>
+                    Your order is protected by our no-risk 180-day
+                    <strong>100% money-back guarantee.</strong>
+                  </p>
+                  <p>
+                    If you're not amazed at how quickly your body feels lighter,
+                    more energized, and visibly transformed or if you're not
+                    thrilled by how your metabolism responds just let us know
+                    within the next 180 days and we'll refund every cent of your
+                    purchase. No questions asked.
+                  </p>
+                </div>
+              </div>
+
+              <div class="guarantee-certs">
+                <img
+                  src="https://citrusburn.com/images/s3icons.png"
+                  alt="GMP Certified, FDA Registered Facility, 100% Natural, Made in USA, Non GMO"
+                  class="guarantee-certs__image"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bonus-showcase-section">
+          <div class="bonus-showcase">
+            <div class="mx-auto max-w-[1180px] pt-12 md:px-6 md:pt-14">
+              <div class="bonus-showcase__heading-wrap">
+                <h2 class="bonus-showcase__heading">
+                  Order <span>6 Bottles</span> or <span>3 Bottles</span><br>
+                  and Get <u>2 FREE Bonuses!</u>
+                </h2>
+              </div>
+
+              <div class="bonus-showcase__grid">
+                <article class="bonus-showcase__item">
+                  <img
+                    src="https://citrusburn.com/images/s4limg1.png"
+                    alt="Spanish Rapid Detox Protocol free bonus"
+                    class="bonus-showcase__book bonus-showcase__book--left"
+                  />
+                  <h3 class="bonus-showcase__title">
+                    Spanish Rapid Detox Protocol
+                  </h3>
+                  <p class="bonus-showcase__free">100% FREE</p>
+                  <p class="bonus-showcase__copy">
+                    Keep out toxins and support thermogenesis with this 15-day
+                    Mediterranean cleanse using simple, powerful ingredients
+                    from your kitchen. Designed to jumpstart your results and
+                    keep you at your peak.
+                  </p>
+                </article>
+
+                <article class="bonus-showcase__item bonus-showcase__item--right">
+                  <img
+                    src="https://citrusburn.com/images/s4limg2.png"
+                    alt="Mind Over Metabolism Mastery free bonus"
+                    class="bonus-showcase__book bonus-showcase__book--right"
+                  />
+                  <h3 class="bonus-showcase__title">
+                    Mind Over Metabolism Mastery
+                  </h3>
+                  <p class="bonus-showcase__free">100% FREE</p>
+                  <p class="bonus-showcase__copy">
+                    Rewire your mindset with daily 5-minute visualization and
+                    craving-reset techniques. This guide helps reduce emotional
+                    eating, boost motivation, and lock in long-term
+                    transformation.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <div class="bonus-showcase__shipping">
+              <div
+                class="mx-auto flex max-w-[1180px] items-center justify-center gap-5 px-4 py-4 md:px-6"
+              >
+                <img
+                  src="https://citrusburn.com/images/shipping-seal.png"
+                  alt="Free USA shipping"
+                  class="bonus-showcase__shipping-seal"
+                />
+                <div class="bonus-showcase__shipping-copy">
+                  <p class="bonus-showcase__shipping-title">
+                    Get <span>Free Shipping</span> When You Order
+                    <span>6 Bottles</span>
+                  </p>
+                  <p class="bonus-showcase__shipping-text">
+                    Join 96% of Customers Who Choose the 6-Bottle Pack
+                    <span>(Our Most Popular Option)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="science-breakthrough-section">
+          <div class="mx-auto max-w-[1180px] px-4 py-12 md:px-6 md:py-16">
+            <article class="science-card">
+              <div class="science-card__header">
+                <p class="science-card__eyebrow">
+                  April 2026 - New Scientific Breakthrough
+                </p>
+                <h2 class="science-card__title">
+                  Harvard &amp; Barcelona Scientists Reveal
+                  <u class="text-brand-yellow">Hidden Cause</u> of Slow Metabolism
+                </h2>
+                <p class="science-card__subtitle">
+                  And It's Not Your Age, Diet, or Willpower...
+                </p>
+                <img
+                  src="https://citrusburn.com/images/s5bxhdimg.png"
+                  alt="Dr Reeves"
+                  class="science-card__doctor"
+                />
+              </div>
+
+              <div class="science-card__body">
+                <div class="science-card__intro-grid">
+                  <div class="science-card__intro-copy">
+                    <p>
+                      <strong>
+                        New studies show the real reason most people struggle to
+                        lose weight, especially after 35, is something called
+                        thermogenic resistance.
+                      </strong>
+                    </p>
+                    <p>
+                      This condition prevents your metabolism from entering a
+                      natural fat-burning state known as
+                      <strong>thermogenesis</strong>, even if you're eating well
+                      or exercising.
+                    </p>
+                    <p>
+                      <span class="science-card__highlight">
+                        Scientists found one powerful compound in the peel of
+                        Seville oranges that can break through this resistance.
+                      </span>
+                    </p>
+                  </div>
+
+                  <div class="science-card__hero-media">
+                    <img
+                      src="https://citrusburn.com/images/s5bximg1.png"
+                      alt="Orange peel in a bowl"
+                      class="science-card__hero-image"
+                    />
+                    <span class="science-card__arrow" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <div class="science-card__quote">
+                  "It's like flipping a switch that tells your body to burn
+                  fat, automatically."
+                </div>
+
+                <div class="science-card__detail-grid">
+                  <div class="science-card__detail-copy">
+                    <p>
+                      <strong>
+                        Research from Harvard, Mayo Clinic, and the University
+                        of Barcelona
+                      </strong>
+                      shows this rare compound increases thermogenesis by up to
+                      74%, allowing you to burn stored fat continuously, even
+                      while sleeping.
+                    </p>
+
+                    <img
+                      src="https://citrusburn.com/images/s5bximg2.png"
+                      alt="Harvard University, Mayo Clinic and Universitat de Barcelona logos"
+                      class="science-card__logos"
+                    />
+                  </div>
+
+                  <div class="science-card__thermo-grid">
+                    <img
+                      src="https://citrusburn.com/images/s5bximg3.png"
+                      alt="Thermogenesis visual"
+                      class="science-card__thermo-image"
+                    />
+
+                    <div class="science-card__thermo-copy">
+                      <h3 class="science-card__thermo-title">
+                        What Is Thermogenesis?
+                      </h3>
+                      <p>
+                        Thermogenesis is your body's natural way of burning
+                        calories for energy. It powers everything from digestion
+                        and movement to body temperature and fat metabolism.
+                      </p>
+                      <p>
+                        But after age 35, thermogenesis slows, especially in
+                        women, leading to weight gain, low energy, and stalled
+                        progress.
+                      </p>
+                      <p>
+                        <span class="science-card__highlight-inline">
+                          The good news?
+                        </span>
+                        The CitrusBurn&trade; formula activates fat-burning at
+                        the source with scientifically researched botanicals
+                        that <strong>support thermogenesis and break the cycle.</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="science-card__quote science-card__quote--bottom">
+                  "Once your metabolism resets, your body naturally burns more
+                  calories, no matter what you eat."
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="formula-section">
+          <div class="mx-auto max-w-[1180px] px-4 py-12 md:px-6 md:py-16">
+            <article class="formula-hero">
+              <div class="formula-hero__copy">
+                <p class="formula-hero__eyebrow">That's Why We Created...</p>
+                <img
+                  src="https://www.citrusburn.com/images/s6logo.png"
+                  alt="CitrusBurn"
+                  class="formula-hero__logo"
+                />
+                <p>
+                  <strong>CitrusBurn&trade; is a 100% natural breakthrough</strong>
+                  designed to reignite your metabolism, without harsh
+                  stimulants, injections, or crash diets.
+                </p>
+                <p>
+                  It's one of the only supplements in the world with a
+                  science-backed blend of <strong>7 rare botanicals</strong>
+                  like Seville Orange Peel, Spanish Apple Vinegar, and
+                  Himalayan Ginger.
+                </p>
+                <p>
+                  Scientifically shown to help optimize the body's natural
+                  fat-burning capacity, naturally, even while you sleep.
+                </p>
+              </div>
+
+              <div class="formula-hero__visual">
+                <div class="formula-hero__bottle-crop">
+                  <img
+                    src="https://www.citrusburn.com/images/s6prd.png"
+                    alt="CitrusBurn bottle"
+                    class="formula-hero__bottle"
+                  />
+                </div>
+               
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="formula-grid-wrap">
+          <div class="mx-auto max-w-[1180px] px-4 pb-12 md:px-6 md:pb-16">
+            <div class="formula-grid__heading">
+              <h3>
+                What's Inside This <span>Spanish</span><br />
+                Fat-Melting Formula?
+              </h3>
+            </div>
+
+            <div class="formula-grid">
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg1.png"
+                    alt="Seville orange peel"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Seville Orange Peel<br />(p-synephrine)
+                </h4>
+                <p class="formula-item__copy">
+                  Supports thermogenesis and helps the body burn fat faster.
+                </p>
+              </article>
+
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg2.png"
+                    alt="Spanish red apple vinegar"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Spanish<br />Red Apple Vinegar
+                </h4>
+                <p class="formula-item__copy">
+                  Promotes a stronger feeling of fullness and satiety.
+                </p>
+              </article>
+
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg3.png"
+                    alt="Andalusian red pepper"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Andalusian<br />Red Pepper
+                </h4>
+                <p class="formula-item__copy">
+                  Helps increase calorie burn after meals.
+                </p>
+              </article>
+
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg4.png"
+                    alt="Himalayan mountain ginger"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Himalayan<br />Mountain Ginger
+                </h4>
+                <p class="formula-item__copy">
+                  Helps reduce cravings and supports balanced blood sugar.
+                </p>
+              </article>
+
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg5.png"
+                    alt="Ceremonial green tea"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Ceremonial<br />Green Tea
+                </h4>
+                <p class="formula-item__copy">
+                  Enhances fat oxidation and supports steady energy.
+                </p>
+              </article>
+
+              <article class="formula-item">
+                <div class="formula-item__media">
+                  <img
+                    src="https://www.citrusburn.com/images/s7limg6.png"
+                    alt="Berberine and Korean red ginseng"
+                    class="formula-item__image"
+                  />
+                </div>
+                <h4 class="formula-item__title">
+                  Berberine &amp; Korean<br />Red Ginseng
+                </h4>
+                <p class="formula-item__copy">
+                  Supports metabolic and hormonal balance.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="formula-benefits-section">
+          <div class="mx-auto max-w-[1180px] px-4 py-14 md:px-6 md:py-20">
+            <div class="formula-benefits">
+              <h3 class="formula-benefits__heading">CitrusBurn&trade; Is:</h3>
+
+              <div class="formula-benefits__grid">
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon1.png"
+                    alt="100% natural formula"
+                    class="formula-benefits__icon"
+                  />
+                  <p>100% Natural<br />Formula</p>
+                </article>
+
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon2.png"
+                    alt="Made with plant-based ingredients"
+                    class="formula-benefits__icon"
+                  />
+                  <p>Made with Plant-Based<br />Ingredients</p>
+                </article>
+
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon3.png"
+                    alt="Non-GMO and gluten free"
+                    class="formula-benefits__icon"
+                  />
+                  <p>Non-GMO &amp;<br />Gluten Free</p>
+                </article>
+
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon4.png"
+                    alt="Easy to swallow capsules"
+                    class="formula-benefits__icon"
+                  />
+                  <p>Easy-to-Swallow<br />Capsules</p>
+                </article>
+
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon5.png"
+                    alt="Stimulant free and jitter free"
+                    class="formula-benefits__icon"
+                  />
+                  <p>Stimulant-Free &amp;<br />Jitter-Free</p>
+                </article>
+
+                <article class="formula-benefits__item">
+                  <img
+                    src="https://www.citrusburn.com/images/s8licon6.png"
+                    alt="Non-habit forming"
+                    class="formula-benefits__icon"
+                  />
+                  <p>Non-Habit<br />Forming</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="testimonials-section">
+          <div class="mx-auto max-w-[1180px] px-4 py-12 md:px-6 md:py-16">
+            <div class="testimonials-shell">
+              <h3 class="testimonials-heading">
+                Real CitrusBurn&trade; Users<br />
+                <span>Real Life-Changing Results.</span>
+              </h3>
+
+              <img
+                src="https://www.citrusburn.com/images/s9img.png"
+                alt="CitrusBurn user collage"
+                class="testimonials-collage"
+              />
+
+              <div class="testimonial-card">
+                <div class="testimonial-card__copy">
+                  <p class="testimonial-card__title">
+                    I didn't expect it to work... but wow.
+                  </p>
+                  <img
+                    src="https://www.citrusburn.com/images/s9stars.png"
+                    alt="5 stars"
+                    class="testimonial-card__stars"
+                  />
+                  <p class="testimonial-card__quote">
+                    "I bought CitrusBurn&trade; on a whim. I've tried powders,
+                    shakes, and all the latest trends, but I wasn't expecting
+                    much. Within a week, I noticed my jeans were looser and my
+                    energy was stable all day. No jitters, no weird feelings.
+                    Just calm, steady progress. I've lost 22 pounds and feel in
+                    control for the first time in years."
+                  </p>
+                  <p class="testimonial-card__meta">
+                    <span>- Tasha M.,</span> age 41 - Austin, TX |
+                    Verified Purchase
+                  </p>
+                </div>
+                <div class="testimonial-card__media">
+                 
+                  <img
+                    src="https://www.citrusburn.com/images/testi-1-min.png"
+                    alt="Tasha M holding CitrusBurn"
+                    class="testimonial-card__image"
+                  />
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-card__copy">
+                  <p class="testimonial-card__title">
+                    My cravings disappeared within days.
+                  </p>
+                  <img
+                    src="https://www.citrusburn.com/images/s9stars.png"
+                    alt="5 stars"
+                    class="testimonial-card__stars"
+                  />
+                  <p class="testimonial-card__quote">
+                    "The late-night eating was killing me. CitrusBurn&trade;
+                    made the difference almost immediately. I'm not constantly
+                    thinking about food anymore. I've dropped 17 pounds, my
+                    doctor noticed my improved overall wellness markers, and I'm
+                    not falling asleep at my desk by 3pm. It's subtle, but
+                    powerful. I feel younger than I have in a decade."
+                  </p>
+                  <p class="testimonial-card__meta">
+                    <span>- Neil C.,</span> age 57 - Asheville, NC | Verified
+                    Purchase
+                  </p>
+                </div>
+                <div class="testimonial-card__media">
+                
+                  <img
+                    src="https://www.citrusburn.com/images/testi-2-min.png"
+                    alt="Neil C holding CitrusBurn"
+                    class="testimonial-card__image"
+                  />
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-card__copy">
+                  <p class="testimonial-card__title">
+                    This gave me my mornings back.
+                  </p>
+                  <img
+                    src="https://www.citrusburn.com/images/s9stars.png"
+                    alt="5 stars"
+                    class="testimonial-card__stars"
+                  />
+                  <p class="testimonial-card__quote">
+                    "I used to wake up foggy, bloated, and dragging myself
+                    through the day. Now, I take CitrusBurn&trade; with water
+                    when I wake up and within 30 minutes I'm moving with
+                    purpose. I've lost 14 pounds, but more than that, I'm back
+                    to being the version of myself I actually like."
+                  </p>
+                  <p class="testimonial-card__meta">
+                    <span>- Elizabeth V,</span> age 62 - Boise, ID | Verified
+                    Purchase
+                  </p>
+                </div>
+                <div class="testimonial-card__media">
+                
+                  <img
+                    src="https://www.citrusburn.com/images/testi-3-min.png"
+                    alt="Elizabeth V holding CitrusBurn"
+                    class="testimonial-card__image"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+   
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
